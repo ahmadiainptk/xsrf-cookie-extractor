@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Cookie Extractor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 360px;
+      background: #f5f6fa;
+      color: #2f3542;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #3742fa, #0652DD);
+      color: #fff;
+      padding: 14px 16px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .header p {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .container {
+      padding: 14px;
+    }
+
+    .status {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      display: block;
+    }
+
+    .field {
+      background: #fff;
+      border: 1px solid #dfe4ea;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #57606f;
+      margin-bottom: 6px;
+    }
+
+    .field .value {
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 11px;
+      background: #f1f2f6;
+      border-radius: 5px;
+      padding: 8px 10px;
+      word-break: break-all;
+      max-height: 90px;
+      overflow-y: auto;
+      color: #2f3542;
+      min-height: 30px;
+    }
+
+    .field .empty {
+      color: #a4b0be;
+      font-style: italic;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    button.copy {
+      background: #3742fa;
+      color: #fff;
+    }
+
+    button.refresh {
+      background: #2ed573;
+      color: #fff;
+    }
+
+    button.copy-all {
+      width: 100%;
+      background: #ffa502;
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: #a4b0be;
+      padding: 8px;
+      border-top: 1px solid #dfe4ea;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>🛡️ Cookie Extractor</h1>
+    <p id="site-label">Memuat situs aktif...</p>
+  </div>
+
+  <div class="container">
+    <div id="status" class="status"></div>
+
+    <div class="field">
+      <label>XSRF-TOKEN</label>
+      <div id="xsrf-value" class="value empty">Belum ada</div>
+      <div class="row">
+        <button id="copy-xsrf" class="copy">📋 Salin</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>pisn_session</label>
+      <div id="session-value" class="value empty">Belum ada</div>
+      <div class="row">
+        <button id="copy-session" class="copy">📋 Salin</button>
+      </div>
+    </div>
+
+    <button id="refresh" class="refresh">🔄 Muat Ulang</button>
+    <button id="copy-all" class="copy-all">📋 Salin Semua (JSON)</button>
+  </div>
+
+  <div class="footer">Klik ikon di situs yang ingin diekstrak cookienya</div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
