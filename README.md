@@ -1,12 +1,12 @@
 # 🛡️ XSRF & Session Cookie Extractor
 
-Ekstensi Chrome untuk mengambil **XSRF-TOKEN** dan **pisen_session** dari cookie
+Ekstensi Chrome untuk mengambil **XSRF-TOKEN** dan **pisn_session** dari cookie
 situs yang sedang aktif dibuka di tab browser.
 
 ## Fitur
 
 - 🔍 Otomatis mendeteksi situs aktif (tab yang sedang dibuka).
-- 🍪 Mengekstrak cookie `XSRF-TOKEN` dan `pisen_session`.
+- 🍪 Mengekstrak cookie `XSRF-TOKEN` dan `pisn_session`.
 - 📋 Tombol salin per-cookie (nilai mentah / raw, sudah di-decode).
 - 📦 Tombol "Salin Semua" yang menghasilkan JSON lengkap (host, url, token, session).
 - 🎨 UI sederhana & ringkas dalam popup.
@@ -23,7 +23,7 @@ situs yang sedang aktif dibuka di tab browser.
 
 1. Buka situs target (misal dashboard / halaman yang butuh XSRF & session).
 2. Klik ikon ekstensi di toolbar.
-3. Popup otomatis menampilkan nilai `XSRF-TOKEN` dan `pisen_session`.
+3. Popup otomatis menampilkan nilai `XSRF-TOKEN` dan `pisn_session`.
 4. Klik **Salin** untuk menyalin masing-masing cookie, atau
    **Salin Semua (JSON)** untuk format gabungan:
    ```json
@@ -31,7 +31,7 @@ situs yang sedang aktif dibuka di tab browser.
      "host": "example.com",
      "url": "https://example.com/...",
      "xsrf_token": "...",
-     "pisen_session": "..."
+     "pisn_session": "..."
    }
    ```
 
